@@ -1,0 +1,12 @@
+<nav class="navbar">
+  <div class="nav-brand">🌐 LinguaTrack</div>
+  <div class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/languages" routerLinkActive="active">Languages</a>
+    <a routerLink="/sessions" routerLinkActive="active">Sessions</a>
+    <a routerLink="/vocabulary" routerLinkActive="active">Vocabulary</a>
+  </div>
+</nav>
+<main class="main-content">
+  <router-outlet />
+</main>
