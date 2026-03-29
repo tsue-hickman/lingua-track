@@ -1,0 +1,42 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Vocabulary</h1>
+    <button class="btn-primary" (click)="openForm()">+ Add Word</button>
+  </div>
+
+  <div class="form-card" *ngIf="showForm">
+    <h2>{{ editingId ? 'Edit' : 'Add' }} Word</h2>
+    <div class="form-grid">
+      <select [(ngModel)]="form.language">
+        <option value="">Select language</option>
+        <option *ngFor="let l of languages" [value]="l._id">{{ l.name }}</option>
+      </select>
+      <input [(ngModel)]="form.word" placeholder="Word" />
+      <input [(ngModel)]="form.translation" placeholder="Translation" />
+      <input [(ngModel)]="form.exampleSentence" placeholder="Example sentence (optional)" />
+    </div>
+    <div class="form-actions">
+      <button class="btn-primary" (click)="save()">Save</button>
+      <button class="btn-secondary" (click)="showForm = false">Cancel</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card" [class.mastered]="v.mastered" *ngFor="let v of vocab">
+      <div class="card-header">
+        <h2>{{ v.word }}</h2>
+        <span class="badge">{{ v.language?.name || 'Unknown' }}</span>
+      </div>
+      <p class="translation">{{ v.translation }}</p>
+      <p *ngIf="v.exampleSentence" class="example">{{ v.exampleSentence }}</p>
+      <div class="card-actions">
+        <button class="btn-mastered" (click)="toggleMastered(v)">
+          {{ v.mastered ? '✓ Mastered' : 'Mark Mastered' }}
+        </button>
+        <button class="btn-secondary" (click)="openForm(v)">Edit</button>
+        <button class="btn-danger" (click)="delete(v._id)">Delete</button>
+      </div>
+    </div>
+  </div>
+  <p class="empty" *ngIf="vocab.length === 0">No vocabulary yet. Add a word!</p>
+</div>
